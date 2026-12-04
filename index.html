@@ -135,6 +135,10 @@
     .item .r2 button { min-width: 28px; min-height: 32px; }
     .sum { display: flex; flex-direction: column; gap: 14px; border-top: 1px solid var(--hair); padding-top: 18px; }
     .sum .row { display: flex; justify-content: space-between; font-family: var(--mono); font-style: normal; font-size: 11px; }
+    .hint { margin: 0; font-family: var(--mono); font-style: normal; font-size: 11px; color: var(--ink); }
+    .bundlenote { margin: 0 0 32px; text-align: center; font-family: var(--mono); font-style: normal; font-size: 11px; letter-spacing: .03em; }
+    .sizes .left { margin-left: 2px; font-size: 8px; color: var(--soft); vertical-align: super; line-height: 0; }
+    .sizes button:disabled { opacity: .25; cursor: default; }
     .sum small { font-family: var(--mono); font-style: normal; font-size: 10px; color: var(--faint); }
     .checkout { display: block; text-align: center; padding: 14px 0; background: var(--ink); color: var(--paper); font-family: var(--mono); font-style: normal; font-size: 11px; letter-spacing: .08em; }
 
@@ -186,6 +190,7 @@
   </section>
 
   <section class="view" id="shop" hidden aria-label="shop">
+    <p class="bundlenote" id="bundlenote" hidden></p>
     <div class="grid" id="grid"></div>
     <p class="shopnote">secure checkout by shopify · shipping &amp; taxes at checkout<span id="policies"> · <a href="/shop/policies/refund-policy" class="soft">refund policy</a> · <a href="/shop/policies/shipping-policy" class="soft">shipping policy</a> · <a href="/shop/policies/terms-of-service" class="soft">terms of service</a> · <a href="/shop/policies/privacy-policy" class="soft">shop privacy</a></span></p>
   </section>
@@ -194,6 +199,8 @@
     <header><span>cart</span><button type="button" class="x soft" id="close">close</button></header>
     <div class="items" id="items"></div>
     <div class="sum" id="sum" hidden>
+      <p class="hint" id="hint" hidden></p>
+      <div class="row" id="bundlerow" hidden><span id="bundlelabel">bundle</span><span id="bundleoff"></span></div>
       <div class="row"><span>total</span><span id="total">€0</span></div>
       <small>shipping at checkout</small>
       <a class="checkout soft" id="checkout" href="https://shop.camoufly.me/cart">checkout ↗</a>

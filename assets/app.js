@@ -276,7 +276,7 @@
           products = d.products || [];
           products.forEach(function (p) {
             p.variants.forEach(function (v) {
-              variants[v.id] = { id: v.id, title: p.title, size: v.title, price: v.price, available: v.available };
+              variants[v.id] = { id: v.id, title: p.title, handle: p.handle, size: v.title, price: v.price, available: v.available, max: v.max || null };
             });
           });
           syncCart();
@@ -290,6 +290,7 @@
   function renderShop(animate) {
     var grid = $('#grid');
     loadPolicies();
+    loadBundle();
     if (!products) {
       if (shopFailed) {
         shopFailed = false;
@@ -314,7 +315,7 @@
       } else {
         sizes = p.variants.map(function (v) {
           return v.available
-            ? '<button type="button" class="soft" data-add="' + v.id + '" aria-label="add ' + esc(p.title) + ', size ' + esc(v.title) + '">' + esc(v.title) + '</button>'
+            ? '<button type="button" class="soft" data-add="' + v.id + '" aria-label="add ' + esc(p.title) + ', size ' + esc(v.title) + (v.max && v.max <= 3 ? ', ' + v.max + ' left' : '') + '">' + esc(v.title) + (v.max && v.max <= 3 ? '<sup class="left">' + v.max + '</sup>' : '') + '</button>'
             : '<span class="na" aria-label="' + esc(v.title) + ' sold out">' + esc(v.title) + '</span>';
         }).join('') + (anyAvail ? '' : '<span class="so">sold out</span>');
       }
@@ -327,6 +328,29 @@
         '<div class="sizes">' + sizes + '</div>' +
         '</article>';
     }).join('');
+  }
+
+  /* bundle discount (must match the automatic discount set in Shopify) */
+  var bundle = null;
+  var bundleReq = null;
+  function loadBundle() {
+    if (!bundleReq) {
+      bundleReq = fetch('/data/bundle.json', { cache: 'no-cache' })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (b) {
+          if (b && b.minItems > 0 && b.percent > 0) {
+            bundle = { min: Number(b.minItems), pct: Number(b.percent), exclude: b.exclude || [] };
+            var note = $('#bundlenote');
+            if (note) { note.textContent = bundle.min + '+ items · −' + bundle.pct + '%'; note.hidden = false; }
+            renderCart();
+          }
+        })
+        .catch(function () { bundle = null; });
+    }
+    return bundleReq;
+  }
+  function inBundle(c) {
+    return bundle && bundle.exclude.indexOf(c.handle) === -1;
   }
 
   /* shop policies, as published in Shopify */
@@ -363,7 +387,9 @@
     cart = cart.filter(function (c) { return !variants[c.id] || variants[c.id].available; })
       .map(function (c) {
         var v = variants[c.id];
-        return v ? { id: c.id, qty: c.qty, title: v.title, size: v.size, price: v.price } : c;
+        if (!v) return c;
+        var q = v.max ? Math.min(c.qty, v.max) : c.qty;
+        return { id: c.id, qty: q, title: v.title, handle: v.handle, size: v.size, price: v.price };
       });
     saveCart();
     renderCart();
@@ -372,13 +398,29 @@
     var v = variants[id];
     if (!v) return;
     var it = cart.filter(function (c) { return String(c.id) === String(id); })[0];
+    if (it && v.max && it.qty >= v.max) {
+      notice = 'only ' + v.max + ' left in ' + String(v.size).toLowerCase();
+      renderCart();
+      openCart();
+      return;
+    }
+    notice = '';
     if (it) it.qty += 1;
-    else cart.push({ id: v.id, qty: 1, title: v.title, size: v.size, price: v.price });
+    else cart.push({ id: v.id, qty: 1, title: v.title, handle: v.handle, size: v.size, price: v.price });
     saveCart();
     renderCart();
     openCart();
   }
+  var notice = '';
   function bump(id, d) {
+    var v = variants[id];
+    var it = cart.filter(function (c) { return String(c.id) === String(id); })[0];
+    if (d > 0 && v && v.max && it && it.qty >= v.max) {
+      notice = 'only ' + v.max + ' left in ' + String(v.size).toLowerCase();
+      renderCart();
+      return;
+    }
+    notice = '';
     cart = cart.map(function (c) { return String(c.id) === String(id) ? Object.assign({}, c, { qty: c.qty + d }) : c; })
       .filter(function (c) { return c.qty > 0; });
     saveCart();
@@ -399,12 +441,29 @@
           '<div class="r2">' + size +
           '<button type="button" class="soft" data-dec="' + c.id + '" aria-label="one less">−</button>' +
           '<span>' + c.qty + '</span>' +
-          '<button type="button" class="soft" data-inc="' + c.id + '" aria-label="one more">+</button></div>' +
+          '<button type="button" class="soft" data-inc="' + c.id + '" aria-label="one more"' + (variants[c.id] && variants[c.id].max && c.qty >= variants[c.id].max ? ' disabled style="opacity:.25;cursor:default"' : '') + '>+</button></div>' +
           '</div>';
       }).join('');
     }
+    var elig = cart.filter(inBundle);
+    var eligCount = elig.reduce(function (a, c) { return a + c.qty; }, 0);
+    var off = 0;
+    var hint = '';
+    if (bundle && eligCount >= bundle.min) {
+      off = elig.reduce(function (a, c) { return a + Math.round(c.qty * c.price * bundle.pct) / 100; }, 0);
+    } else if (bundle && eligCount > 0) {
+      var need = bundle.min - eligCount;
+      hint = 'add ' + need + ' more · save ' + bundle.pct + '%';
+    }
+    $('#bundlerow').hidden = !off;
+    if (off) {
+      $('#bundlelabel').textContent = 'bundle −' + bundle.pct + '%';
+      $('#bundleoff').textContent = '−' + money(Math.round(off * 100) / 100);
+    }
+    $('#hint').textContent = notice || hint;
+    $('#hint').hidden = !(notice || hint);
     $('#sum').hidden = !count;
-    $('#total').textContent = money(total);
+    $('#total').textContent = money(Math.round((total - off) * 100) / 100);
     $('#checkout').href = count
       ? SHOP + '/cart/' + cart.map(function (c) { return c.id + ':' + c.qty; }).join(',')
       : SHOP + '/cart';

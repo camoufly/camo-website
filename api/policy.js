@@ -77,8 +77,7 @@ function page(p) {
     <span></span>
   </header>
   <main class="doc">
-    <h1>${esc(p.title)}</h1>
-    <p class="lede">same text as the policy published on <a href="https://${STORE}/policies/${p.handle}">${STORE}</a></p>
+    <h1 style="margin-bottom:24px">${esc(p.title)}</h1>
     <div class="policy">${p.body}</div>
   </main>
   <footer class="foot">

@@ -22,8 +22,15 @@ export default async function handler(req, res) {
   }
 
   try {
-    const r = await fetch(`https://${STORE}/products.json?limit=250`, {
-      headers: { accept: 'application/json', 'user-agent': 'camoufly.me shop' },
+    // Shopify picks the market (and currency) from where the request comes from.
+    // Ask explicitly for the Italian market so prices are always the euro ones.
+    const r = await fetch(`https://${STORE}/products.json?limit=250&currency=EUR&country=IT`, {
+      headers: {
+        accept: 'application/json',
+        'accept-language': 'it-IT,it;q=0.9,en;q=0.8',
+        cookie: 'localization=IT; cart_currency=EUR',
+        'user-agent': 'camoufly.me shop',
+      },
     });
     if (!r.ok) throw new Error(`store answered ${r.status}`);
     const data = await r.json();

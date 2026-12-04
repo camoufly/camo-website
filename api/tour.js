@@ -65,10 +65,14 @@ export default async function handler(req, res) {
 
   const merged = new Map();
   for (const d of auto) merged.set(keyOf(d), d);
+  // a manual entry replaces (or hides) any date on the same day in the same city or at the same venue
+  const norm = (t) => String(t || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  const sameShow = (a, b) => day(a.date) === day(b.date) &&
+    ((cityKey(a.city) && cityKey(a.city) === cityKey(b.city)) || (norm(a.venue) && norm(a.venue) === norm(b.venue)));
   for (const d of manual) {
     if (!d || !d.date) continue;
-    if (d.hidden) merged.delete(keyOf(d));
-    else merged.set(keyOf(d), { date: day(d.date), city: d.city || '', venue: d.venue || '', url: d.url || '', source: 'manual' });
+    for (const [k, v] of merged) if (sameShow(v, d)) merged.delete(k);
+    if (!d.hidden) merged.set(keyOf(d), { date: day(d.date), city: d.city || '', venue: d.venue || '', url: d.url || '', source: 'manual' });
   }
 
   const dates = [...merged.values()].sort((a, b) => a.date.localeCompare(b.date));

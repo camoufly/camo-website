@@ -315,7 +315,7 @@
       } else {
         sizes = p.variants.map(function (v) {
           return v.available
-            ? '<button type="button" class="soft" data-add="' + v.id + '" aria-label="add ' + esc(p.title) + ', size ' + esc(v.title) + (v.max && v.max <= 3 ? ', ' + v.max + ' left' : '') + '">' + esc(v.title) + (v.max && v.max <= 3 ? '<sup class="left">' + v.max + '</sup>' : '') + '</button>'
+            ? '<button type="button" class="soft" data-add="' + v.id + '" aria-label="add ' + esc(p.title) + ', size ' + esc(v.title) + '">' + esc(v.title) + '</button>'
             : '<span class="na" aria-label="' + esc(v.title) + ' sold out">' + esc(v.title) + '</span>';
         }).join('') + (anyAvail ? '' : '<span class="so">sold out</span>');
       }
@@ -340,8 +340,6 @@
         .then(function (b) {
           if (b && b.minItems > 0 && b.percent > 0) {
             bundle = { min: Number(b.minItems), pct: Number(b.percent), exclude: b.exclude || [] };
-            var note = $('#bundlenote');
-            if (note) { note.textContent = bundle.min + '+ items · −' + bundle.pct + '%'; note.hidden = false; }
             renderCart();
           }
         })
@@ -365,8 +363,8 @@
         if (!list.length) return;
         $('#policies').innerHTML = list.map(function (p) {
           var name = p.handle === 'privacy-policy' ? 'shop privacy' : String(p.title).toLowerCase();
-          return ' · <a href="/shop/policies/' + esc(p.handle) + '" class="soft">' + esc(name) + '</a>';
-        }).join('');
+          return '<a href="/shop/policies/' + esc(p.handle) + '" class="soft">' + esc(name) + '</a>';
+        }).join(' · ');
       })
       .catch(function () { policiesDone = false; });
   }

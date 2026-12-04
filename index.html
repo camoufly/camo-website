@@ -136,8 +136,6 @@
     .sum { display: flex; flex-direction: column; gap: 14px; border-top: 1px solid var(--hair); padding-top: 18px; }
     .sum .row { display: flex; justify-content: space-between; font-family: var(--mono); font-style: normal; font-size: 11px; }
     .hint { margin: 0; font-family: var(--mono); font-style: normal; font-size: 11px; color: var(--ink); }
-    .bundlenote { margin: 0 0 32px; text-align: center; font-family: var(--mono); font-style: normal; font-size: 11px; letter-spacing: .03em; }
-    .sizes .left { margin-left: 2px; font-size: 8px; color: var(--soft); vertical-align: super; line-height: 0; }
     .sizes button:disabled { opacity: .25; cursor: default; }
     .sum small { font-family: var(--mono); font-style: normal; font-size: 10px; color: var(--faint); }
     .checkout { display: block; text-align: center; padding: 14px 0; background: var(--ink); color: var(--paper); font-family: var(--mono); font-style: normal; font-size: 11px; letter-spacing: .08em; }
@@ -190,9 +188,8 @@
   </section>
 
   <section class="view" id="shop" hidden aria-label="shop">
-    <p class="bundlenote" id="bundlenote" hidden></p>
     <div class="grid" id="grid"></div>
-    <p class="shopnote">secure checkout by shopify · shipping &amp; taxes at checkout<span id="policies"> · <a href="/shop/policies/refund-policy" class="soft">refund policy</a> · <a href="/shop/policies/shipping-policy" class="soft">shipping policy</a> · <a href="/shop/policies/terms-of-service" class="soft">terms of service</a> · <a href="/shop/policies/privacy-policy" class="soft">shop privacy</a></span></p>
+    <p class="shopnote"><span id="policies"><a href="/shop/policies/refund-policy" class="soft">refund policy</a> · <a href="/shop/policies/shipping-policy" class="soft">shipping policy</a> · <a href="/shop/policies/terms-of-service" class="soft">terms of service</a> · <a href="/shop/policies/privacy-policy" class="soft">shop privacy</a></span></p>
   </section>
 
   <aside class="drawer" id="drawer" hidden aria-label="cart">

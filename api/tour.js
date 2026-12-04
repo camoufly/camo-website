@@ -76,6 +76,7 @@ export default async function handler(req, res) {
   }
 
   const dates = [...merged.values()].sort((a, b) => a.date.localeCompare(b.date));
-  res.setHeader('Cache-Control', 'public, s-maxage=900, stale-while-revalidate=86400');
+  // never keep a failed Bandsintown answer in cache: try again on the next visit
+  res.setHeader('Cache-Control', autoError ? 'no-store' : 'public, s-maxage=900, stale-while-revalidate=86400');
   return res.status(200).json({ automatic: Boolean(APP_ID) && !autoError, dates });
 }

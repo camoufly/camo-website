@@ -27,9 +27,12 @@ async function stockLevels() {
       body: JSON.stringify({ query, variables: { cursor } }),
     });
     if (!r.ok) throw new Error(`storefront answered ${r.status}`);
-    const { data } = await r.json();
-    const products = data && data.products;
-    if (!products) break;
+    const body = await r.json();
+    if (body.errors && body.errors.length) {
+      throw new Error('storefront: ' + body.errors.map((e) => e.message).join('; ').slice(0, 200));
+    }
+    const products = body.data && body.data.products;
+    if (!products) throw new Error('storefront: no products in the answer');
     for (const p of products.nodes) {
       for (const v of p.variants.nodes) {
         const id = String(v.id).split('/').pop();
@@ -39,6 +42,8 @@ async function stockLevels() {
     if (!products.pageInfo.hasNextPage) break;
     cursor = products.pageInfo.endCursor;
   }
+  const known = Object.values(out).filter((v) => v.qty !== null).length;
+  if (!known) throw new Error('storefront: no stock numbers (is "Track quantity" on, and is the token allowed to read inventory?)');
   return out;
 }
 
@@ -73,10 +78,12 @@ export default async function handler(req, res) {
     if (!r.ok) throw new Error(`store answered ${r.status}`);
     const data = await r.json();
     let stock = {};
+    let stockNote = TOKEN ? '' : 'SHOPIFY_STOREFRONT_TOKEN not set';
     try {
       stock = await stockLevels();
-    } catch {
+    } catch (err) {
       stock = {};
+      stockNote = String(err && err.message || err);
     }
 
     const products = (data.products || [])
@@ -111,7 +118,7 @@ export default async function handler(req, res) {
       .sort((a, b) => Number(b.available) - Number(a.available));
 
     res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=600');
-    return res.status(200).json({ store: STORE, currency: 'EUR', stock: Object.keys(stock).length > 0, products });
+    return res.status(200).json({ store: STORE, currency: 'EUR', stock: Object.keys(stock).length > 0, ...(stockNote ? { stockNote } : {}), products });
   } catch (err) {
     res.setHeader('Cache-Control', 'no-store');
     return res.status(502).json({ error: 'shop unavailable' });

@@ -31,10 +31,7 @@
   }
   </script>
 
-  <link rel="icon" href="thumbnail_logo.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="/thumbnail_logo.png">
 
   <meta property="og:site_name" content="camoufly" />
   <meta property="og:title" content="camoufly — text & data mining policy" />
@@ -42,177 +39,17 @@
   <meta property="og:url" content="https://camoufly.me/tdm-policy" />
 
   <title>camoufly — text &amp; data mining policy</title>
-
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --bg:    #0a0a0a;
-      --bg2:   #111111;
-      --text:  #f0f0f0;
-      --muted: rgba(255,255,255,0.38);
-      --border: rgba(255,255,255,0.09);
-      --max:   680px;
-      --pad:   20px;
-      --radius: 12px;
-      --font: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
-    }
-
-    html { font-size: 16px; }
-
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--font);
-      -webkit-font-smoothing: antialiased;
-    }
-
-    .wrap {
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 36px var(--pad) 56px;
-    }
-
-    .brand {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      margin-bottom: 32px;
-    }
-
-    .logo {
-      display: block;
-      width: min(260px, 72vw);
-      height: auto;
-      filter: brightness(0) invert(1);
-    }
-
-    .hr {
-      border: 0;
-      border-top: 1px solid var(--border);
-      margin: 28px 0;
-    }
-
-    .back-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--muted);
-      text-decoration: none;
-      margin-bottom: 32px;
-      transition: color 0.18s;
-    }
-
-    .back-link:hover { color: var(--text); }
-
-    .page-title {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 32px;
-    }
-
-    .privacy-body h1 {
-      font-size: 1.4rem;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 20px;
-      line-height: 1.2;
-    }
-
-    .privacy-body h2 {
-      font-size: 0.85rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin: 32px 0 10px;
-    }
-
-    .privacy-body p {
-      font-size: 0.88rem;
-      color: rgba(255,255,255,0.65);
-      line-height: 1.7;
-      margin-bottom: 12px;
-    }
-
-    .privacy-body ul {
-      margin: 0 0 12px 20px;
-    }
-
-    .privacy-body li {
-      font-size: 0.88rem;
-      color: rgba(255,255,255,0.65);
-      line-height: 1.7;
-      margin-bottom: 4px;
-    }
-
-    .privacy-body a {
-      color: rgba(255,255,255,0.55);
-      text-underline-offset: 3px;
-    }
-
-    .privacy-body a:hover { color: var(--text); }
-
-    .privacy-body code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.82em;
-      background: var(--bg2);
-      border: 1px solid var(--border);
-      border-radius: 5px;
-      padding: 1px 5px;
-      color: rgba(255,255,255,0.75);
-    }
-
-    .updated {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
-
-    .footer-links {
-      margin-top: 18px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.8rem;
-    }
-
-    .footer-links a { color: inherit; text-underline-offset: 3px; }
-    .footer-links a:hover { color: var(--text); }
-
-    .legal {
-      margin-top: 12px;
-      font-size: 0.58rem;
-      color: rgba(255,255,255,0.18);
-      text-align: center;
-      line-height: 1.5;
-    }
-
-    @media (max-width: 420px) {
-      :root { --pad: 14px; }
-    }
-  </style>
+  <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
 
-  <main class="wrap">
-
-    <header class="brand">
-      <a href="https://camoufly.me" aria-label="Home">
-        <img src="/images/logo.png" alt="camoufly" class="logo">
-      </a>
-    </header>
-
-    <a href="/" class="back-link">← back</a>
-
-    <div class="page-title">TDM / AI Training Policy</div>
+  <div class="page">
+  <header class="bar">
+    <a href="/" class="soft">camoufly</a>
+    <span>tdm</span>
+    <span></span>
+  </header>
+  <main class="doc">
 
     <div class="privacy-body">
 
@@ -258,8 +95,14 @@
     <div class="legal">
       © 2026 Kawaii Bounce F.R. — P.IVA IT01442860456. Rights reserved for text &amp; data mining under Art. 4(3) Directive (EU) 2019/790.
     </div>
-
   </main>
+  <footer class="foot">
+    <span>© kawaii bounce fr · p. iva IT01442860456</span>
+    <a href="/privacy">privacy</a>
+    <a href="/cookies">cookies</a>
+    <a href="/tdm-policy">tdm</a>
+  </footer>
+  </div>
 
 </body>
 </html>

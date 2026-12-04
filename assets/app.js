@@ -289,6 +289,7 @@
 
   function renderShop(animate) {
     var grid = $('#grid');
+    loadPolicies();
     if (!products) {
       if (shopFailed) {
         shopFailed = false;
@@ -326,6 +327,24 @@
         '<div class="sizes">' + sizes + '</div>' +
         '</article>';
     }).join('');
+  }
+
+  /* shop policies, as published in Shopify */
+  var policiesDone = false;
+  function loadPolicies() {
+    if (policiesDone) return;
+    policiesDone = true;
+    fetch('/api/policy?list=1')
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) {
+        var list = (d && d.policies) || [];
+        if (!list.length) return;
+        $('#policies').innerHTML = list.map(function (p) {
+          var name = p.handle === 'privacy-policy' ? 'shop privacy' : String(p.title).toLowerCase();
+          return ' · <a href="/shop/policies/' + esc(p.handle) + '" class="soft">' + esc(name) + '</a>';
+        }).join('');
+      })
+      .catch(function () { policiesDone = false; });
   }
 
   $('#grid').addEventListener('click', function (e) {

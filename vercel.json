@@ -108,6 +108,16 @@
   "functions": {
     "api/tour.js": {
       "includeFiles": "data/**"
+    },
+    "api/products.js": {
+      "regions": [
+        "fra1"
+      ]
+    },
+    "api/policy.js": {
+      "regions": [
+        "fra1"
+      ]
     }
   }
 }

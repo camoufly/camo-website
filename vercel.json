@@ -33,6 +33,10 @@
       "destination": "/index.html"
     },
     {
+      "source": "/send-music",
+      "destination": "/index.html"
+    },
+    {
       "source": "/shop/policies/:handle",
       "destination": "/api/policy?handle=:handle"
     },

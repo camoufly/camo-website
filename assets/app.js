@@ -315,34 +315,150 @@
       loadShop().then(function () { if (current === 'shop') renderShop(animate); });
       return;
     }
-    grid.innerHTML = products.map(function (p, i) {
-      var delay = 80 + i * 80;
-      var cardA = animate ? ' rise" style="animation-delay:' + delay + 'ms' : '';
-      var shotA = animate ? ' mask" style="animation-delay:' + delay + 'ms' : '';
-      var single = p.variants.length === 1 && /^default/i.test(p.variants[0].title);
-      var anyAvail = p.variants.some(function (v) { return v.available; });
-      var sizes;
-      if (single) {
-        sizes = anyAvail
-          ? '<button type="button" class="soft" data-add="' + p.variants[0].id + '">add to cart</button>'
-          : '<span class="so">sold out</span>';
-      } else {
-        sizes = p.variants.map(function (v) {
-          return v.available
-            ? '<button type="button" class="soft" data-add="' + v.id + '" aria-label="add ' + esc(p.title) + ', size ' + esc(v.title) + '">' + esc(v.title) + '</button>'
-            : '<span class="na" aria-label="' + esc(v.title) + ' sold out">' + esc(v.title) + '</span>';
-        }).join('') + (anyAvail ? '' : '<span class="so">sold out</span>');
-      }
-      var img = p.image
-        ? '<img src="' + esc(p.image) + '" alt="' + esc(p.title) + '" loading="' + (i < 3 ? 'eager' : 'lazy') + '" decoding="async">'
-        : '';
-      return '<article class="card' + cardA + '">' +
-        '<div class="shot' + shotA + '">' + img + '</div>' +
-        '<div class="meta"><span class="t">' + esc(p.title) + '</span><span class="p">' + money(p.price) + '</span></div>' +
-        '<div class="sizes">' + sizes + '</div>' +
-        '</article>';
-    }).join('');
+    ringP = products.length;
+    ringN = ringP * Math.max(1, Math.ceil(10 / ringP));
+    if (ringIndex === null) ringIndex = Math.max(0, products.findIndex(function (p) { return p.available; }));
+    var slots = [];
+    for (var k = 0; k < ringN; k++) slots.push(products[k % ringP]);
+    grid.className = 'ringwrap';
+    grid.innerHTML =
+      '<div class="stage' + (animate ? ' row-in" style="animation-delay:80ms' : '') + '" id="stage">' +
+        '<div class="ring" id="ring">' +
+          slots.map(function (p, i) {
+            var img = p.image ? '<img src="' + esc(p.image) + '" alt="' + (i < ringP ? esc(p.title) : '') + '" draggable="false" decoding="async" style="animation-delay:-' + (i * 0.9).toFixed(1) + 's">' : '';
+            return '<figure class="slot" data-i="' + i + '">' + img + '</figure>';
+          }).join('') +
+        '</div>' +
+      '</div>' +
+      '<div class="ringnav' + (animate ? ' row-in" style="animation-delay:200ms' : '') + '">' +
+        '<button type="button" class="soft" data-ring="-1" aria-label="previous product">←</button>' +
+        '<span class="mono" id="ringpos"></span>' +
+        '<button type="button" class="soft" data-ring="1" aria-label="next product">→</button>' +
+      '</div>' +
+      '<div class="detail' + (animate ? ' row-in" style="animation-delay:260ms' : '') + '" id="detail" aria-live="polite"></div>';
+    layoutRing();
+    setRing(ringIndex, false);
   }
+
+  function sizesHTML(p) {
+    var single = p.variants.length === 1 && /^default/i.test(p.variants[0].title);
+    var anyAvail = p.variants.some(function (v) { return v.available; });
+    if (single) {
+      return anyAvail
+        ? '<button type="button" class="soft" data-add="' + p.variants[0].id + '">add to cart</button>'
+        : '<span class="so">sold out</span>';
+    }
+    return p.variants.map(function (v) {
+      return v.available
+        ? '<button type="button" class="soft" data-add="' + v.id + '" aria-label="add ' + esc(p.title) + ', size ' + esc(v.title) + '">' + esc(v.title) + '</button>'
+        : '<span class="na" aria-label="' + esc(v.title) + ' sold out">' + esc(v.title) + '</span>';
+    }).join('') + (anyAvail ? '' : '<span class="so">sold out</span>');
+  }
+
+  /* ---------- 3d ring ---------- */
+  var ringIndex = null;
+  var ringN = 0;
+  var ringP = 1;
+  var ringR = 300;
+  var ringW = 280;
+  var ringDrag = 0;
+
+  function layoutRing() {
+    var stage = $('#stage');
+    if (!stage || !ringN) return;
+    var sw = stage.clientWidth;
+    ringW = Math.round(Math.min(340, sw * (sw < 600 ? 0.6 : 0.26)));
+    var step = Math.PI * 2 / ringN;
+    ringR = Math.round((ringW / 2) / Math.tan(step / 2) * 1.12);
+    stage.style.height = Math.round(ringW * 1.45) + 'px';
+    var ring = $('#ring');
+    ring.style.setProperty('--w', ringW + 'px');
+    $$('.slot', ring).forEach(function (el, i) {
+      el.style.transform = 'rotateY(' + (i * 360 / ringN) + 'deg) translateZ(' + ringR + 'px)';
+    });
+  }
+
+  function setRing(i, animated) {
+    var ring = $('#ring');
+    if (!ring || !ringN) return;
+    ringIndex = i;
+    var step = 360 / ringN;
+    var rot = -i * step + ringDrag;
+    ring.style.transition = animated === false ? 'none' : '';
+    ring.style.transform = 'translateZ(' + (-ringR) + 'px) rotateY(' + rot + 'deg)';
+    $$('.slot', ring).forEach(function (el, k) {
+      var d = ((k * step + rot) % 360 + 540) % 360 - 180;
+      var c = Math.cos(d * Math.PI / 180);
+      el.style.opacity = c > 0.2 ? Math.pow(c, 4).toFixed(3) : '0';
+      el.style.filter = Math.abs(d) < step / 2 ? 'none' : 'blur(' + Math.min(8, Math.abs(d) / 9).toFixed(1) + 'px)';
+      el.classList.toggle('on', Math.abs(d) < step / 2);
+    });
+    if (!ringDrag) showDetail();
+  }
+
+  function activeProduct() {
+    return products[((ringIndex % ringP) + ringP) % ringP];
+  }
+
+  function showDetail() {
+    var p = activeProduct();
+    var box = $('#detail');
+    if (!p || !box) return;
+    var n = ((ringIndex % ringP) + ringP) % ringP;
+    $('#ringpos').textContent = (n + 1) + ' / ' + ringP;
+    if (box.getAttribute('data-p') === String(n)) return;
+    box.setAttribute('data-p', String(n));
+    box.innerHTML =
+      '<div class="meta"><span class="t">' + esc(p.title) + '</span><span class="p">' + money(p.price) + '</span></div>' +
+      '<div class="sizes">' + sizesHTML(p) + '</div>';
+    if (!reduce) anim(box, 'fadein', 0);
+  }
+
+  function ringStep(d) { setRing(ringIndex + d, true); }
+
+  (function ringInput() {
+    var grid = $('#grid');
+    var x0 = null, moved = 0, pid = null;
+    grid.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-ring]');
+      if (b) { ringStep(Number(b.getAttribute('data-ring'))); return; }
+      var slot = e.target.closest('.slot');
+      if (slot && !slot.classList.contains('on') && moved < 6) {
+        var k = Number(slot.getAttribute('data-i'));
+        var n = ((ringIndex % ringN) + ringN) % ringN;
+        var diff = ((k - n) % ringN + ringN) % ringN;
+        if (diff > ringN / 2) diff -= ringN;
+        ringStep(diff);
+      }
+    });
+    grid.addEventListener('pointerdown', function (e) {
+      if (!e.target.closest('#stage')) return;
+      x0 = e.clientX; moved = 0; pid = e.pointerId;
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (x0 === null || e.pointerId !== pid) return;
+      var dx = e.clientX - x0;
+      moved = Math.max(moved, Math.abs(dx));
+      if (moved < 6) return;
+      ringDrag = dx * (360 / ringN) / (ringW * 0.55);
+      setRing(ringIndex, false);
+    });
+    var end = function (e) {
+      if (x0 === null || (e && e.pointerId !== pid)) return;
+      var steps = Math.round(ringDrag / (360 / ringN));
+      ringDrag = 0;
+      x0 = null;
+      setRing(ringIndex - steps, true);
+    };
+    window.addEventListener('pointerup', end);
+    window.addEventListener('pointercancel', end);
+    document.addEventListener('keydown', function (e) {
+      if (current !== 'shop' || !drawer.hidden) return;
+      if (e.key === 'ArrowRight') ringStep(1);
+      if (e.key === 'ArrowLeft') ringStep(-1);
+    });
+    window.addEventListener('resize', function () { if (current === 'shop') { layoutRing(); setRing(ringIndex, false); } });
+  })();
 
   /* bundle discount (must match the automatic discount set in Shopify) */
   var bundle = null;

@@ -125,6 +125,25 @@
     .sizes .so { color: var(--soft); }
     .shopnote { margin-top: 56px; font-family: var(--mono); font-style: normal; font-size: 10px; color: var(--faint); text-align: center; }
 
+    /* 3d ring */
+    #shop { max-width: none; padding: 8px 0 80px; }
+    .ringwrap { display: block; }
+    .stage { position: relative; height: 420px; perspective: 1400px; perspective-origin: 50% 40%; overflow: hidden; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+    .stage:active { cursor: grabbing; }
+    .ring { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; transition: transform 1.1s var(--ease-io); }
+    .slot { position: absolute; margin: 0; width: var(--w); height: calc(var(--w) * 1.25); left: calc(var(--w) / -2); top: calc(var(--w) * -0.625); transition: opacity .9s ease, filter .9s ease; cursor: pointer; }
+    .slot.on { cursor: inherit; }
+    .slot img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; filter: drop-shadow(0 28px 24px rgba(0, 0, 0, .12)); animation: bob 4.5s ease-in-out infinite alternate; }
+    @keyframes bob { from { transform: translateY(-7px) rotate(-.6deg); } to { transform: translateY(7px) rotate(.6deg); } }
+    .ringnav { display: flex; justify-content: center; align-items: center; gap: 28px; margin-top: 4px; font-size: 15px; }
+    .ringnav button { min-width: 44px; min-height: 44px; font-style: normal; }
+    .ringnav .mono { font-size: 11px; color: var(--soft); }
+    .detail { max-width: 420px; margin: 16px auto 0; padding: 0 28px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+    .detail .meta { flex-direction: column; align-items: center; gap: 6px; font-size: 14px; }
+    .detail .meta .p { padding-top: 0; }
+    .detail .sizes { justify-content: center; }
+    .shopnote { padding: 0 28px; }
+
     /* cart */
     .drawer {
       position: fixed; top: 0; right: 0; bottom: 0; z-index: 20;

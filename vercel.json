@@ -3,27 +3,111 @@
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "TDM-Reservation", "value": "1" },
-        { "key": "TDM-Policy", "value": "https://camoufly.me/tdm-policy" }
+        {
+          "key": "TDM-Reservation",
+          "value": "1"
+        },
+        {
+          "key": "TDM-Policy",
+          "value": "https://camoufly.me/tdm-policy"
+        }
+      ]
+    },
+    {
+      "source": "/assets/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
       ]
     }
   ],
   "rewrites": [
-    { "source": "/tdm-policy", "destination": "/tdm-policy.html" },
-    { "source": "/tour", "destination": "/tour.html" },
-    { "source": "/privacy", "destination": "/privacy.html" },
-    { "source": "/himalaya", "destination": "/himalaya.html" },
-    { "source": "/sweetdreams", "destination": "/sweetdreams.html" },
-    { "source": "/odyssey", "destination": "/odyssey.html" },
-    { "source": "/eutour", "destination": "/eutour.html" },
-    { "source": "/ustour", "destination": "/ustour.html" },
-    { "source": "/ultramoon", "destination": "/ultramoon.html" },
-    { "source": "/clips", "destination": "/clips.html" },
-    { "source": "/believe", "destination": "/believe.html" },
-    { "source": "/tentone", "destination": "/tentone.html" },
-    { "source": "/tekit", "destination": "/tekit.html" },
-    { "source": "/cookies", "destination": "/cookies.html" },
-    { "source": "/carradio", "destination": "/carradio.html" }
-
-  ]
+    {
+      "source": "/tour",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/shop",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/shop/policies/:handle",
+      "destination": "/api/policy?handle=:handle"
+    },
+    {
+      "source": "/archive",
+      "destination": "/archive/index.html"
+    },
+    {
+      "source": "/archive/tour-2026",
+      "destination": "/archive/tour-2026.html"
+    },
+    {
+      "source": "/subscribe",
+      "destination": "/subscribe.html"
+    },
+    {
+      "source": "/tdm-policy",
+      "destination": "/tdm-policy.html"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy.html"
+    },
+    {
+      "source": "/himalaya",
+      "destination": "/himalaya.html"
+    },
+    {
+      "source": "/sweetdreams",
+      "destination": "/sweetdreams.html"
+    },
+    {
+      "source": "/odyssey",
+      "destination": "/odyssey.html"
+    },
+    {
+      "source": "/eutour",
+      "destination": "/eutour.html"
+    },
+    {
+      "source": "/ustour",
+      "destination": "/ustour.html"
+    },
+    {
+      "source": "/ultramoon",
+      "destination": "/ultramoon.html"
+    },
+    {
+      "source": "/clips",
+      "destination": "/clips.html"
+    },
+    {
+      "source": "/believe",
+      "destination": "/believe.html"
+    },
+    {
+      "source": "/tentone",
+      "destination": "/tentone.html"
+    },
+    {
+      "source": "/tekit",
+      "destination": "/tekit.html"
+    },
+    {
+      "source": "/cookies",
+      "destination": "/cookies.html"
+    },
+    {
+      "source": "/carradio",
+      "destination": "/carradio.html"
+    }
+  ],
+  "functions": {
+    "api/tour.js": {
+      "includeFiles": "data/**"
+    }
+  }
 }

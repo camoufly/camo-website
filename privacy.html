@@ -37,10 +37,7 @@
   <!-- GTM (consent-gated: tracking) -->
   <script type="text/plain" cookie-consent="tracking">(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-NSSBMPS');</script>
 
-  <link rel="icon" href="thumbnail_logo.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="/thumbnail_logo.png">
 
   <meta property="og:site_name" content="camoufly" />
   <meta property="og:title" content="camoufly — privacy policy" />
@@ -48,209 +45,19 @@
   <meta property="og:url" content="https://camoufly.me/privacy" />
 
   <title>camoufly — privacy policy</title>
-
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --bg:    #0a0a0a;
-      --bg2:   #111111;
-      --text:  #f0f0f0;
-      --muted: rgba(255,255,255,0.38);
-      --border: rgba(255,255,255,0.09);
-      --max:   680px;
-      --pad:   20px;
-      --radius: 12px;
-      --font: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
-    }
-
-    html { font-size: 16px; }
-
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--font);
-      -webkit-font-smoothing: antialiased;
-    }
-
-    .wrap {
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 36px var(--pad) 56px;
-    }
-
-    /* header */
-    .brand {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      margin-bottom: 32px;
-    }
-
-    .logo {
-      display: block;
-      width: min(260px, 72vw);
-      height: auto;
-      filter: brightness(0) invert(1);
-    }
-
-    .hr {
-      border: 0;
-      border-top: 1px solid var(--border);
-      margin: 28px 0;
-    }
-
-    /* back link */
-    .back-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--muted);
-      text-decoration: none;
-      margin-bottom: 32px;
-      transition: color 0.18s;
-    }
-
-    .back-link:hover { color: var(--text); }
-
-    /* page title */
-    .page-title {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 32px;
-    }
-
-    /* privacy content */
-    .privacy-body h1 {
-      font-size: 1.4rem;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 20px;
-      line-height: 1.2;
-    }
-
-    .privacy-body h2 {
-      font-size: 0.85rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin: 32px 0 10px;
-    }
-
-    .privacy-body p {
-      font-size: 0.88rem;
-      color: rgba(255,255,255,0.65);
-      line-height: 1.7;
-      margin-bottom: 12px;
-    }
-
-    .privacy-body ul {
-      margin: 0 0 12px 20px;
-    }
-
-    .privacy-body li {
-      font-size: 0.88rem;
-      color: rgba(255,255,255,0.65);
-      line-height: 1.7;
-      margin-bottom: 4px;
-    }
-
-    .privacy-body a {
-      color: rgba(255,255,255,0.55);
-      text-underline-offset: 3px;
-    }
-
-    .privacy-body a:hover { color: var(--text); }
-
-    .updated {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
-
-    /* footer */
-    .socials {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 20px;
-    }
-
-    .socials a {
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 38px; height: 38px;
-      background: var(--bg2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      transition: border-color 0.18s, background 0.18s;
-    }
-
-    .socials a:hover {
-      border-color: rgba(255,255,255,0.2);
-      background: #181818;
-    }
-
-    .socials img {
-      width: 18px; height: 18px;
-      display: block;
-      filter: brightness(0) invert(1);
-      opacity: 0.55;
-      transition: opacity 0.18s;
-    }
-
-    .socials a:hover img { opacity: 1; }
-
-    .footer-links {
-      margin-top: 18px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.8rem;
-    }
-
-    .footer-links a { color: inherit; text-underline-offset: 3px; }
-    .footer-links a:hover { color: var(--text); }
-
-    .legal {
-      margin-top: 12px;
-      font-size: 0.58rem;
-      color: rgba(255,255,255,0.18);
-      text-align: center;
-      line-height: 1.5;
-    }
-
-    @media (max-width: 420px) {
-      :root { --pad: 14px; }
-    }
-  </style>
+  <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
 
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NSSBMPS" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
-  <main class="wrap">
-
-    <header class="brand">
-      <a href="https://camoufly.me" aria-label="Home">
-        <img src="/images/logo.png" alt="camoufly" class="logo">
-      </a>
-    </header>
-
-    <a href="/" class="back-link">← back</a>
-
-    <div class="page-title">Privacy Policy</div>
+  <div class="page">
+  <header class="bar">
+    <a href="/" class="soft">camoufly</a>
+    <span>privacy</span>
+    <span></span>
+  </header>
+  <main class="doc">
 
     <div class="privacy-body">
 
@@ -354,9 +161,15 @@
     </div>
 
     <hr class="hr">
-
-
   </main>
+  <footer class="foot">
+    <span>© kawaii bounce fr · p. iva IT01442860456</span>
+    <a href="/privacy">privacy</a>
+    <a href="/cookies">cookies</a>
+    <a href="/tdm-policy">tdm</a>
+    <a href="#" id="open_preferences_center">cookie preferences</a>
+  </footer>
+  </div>
 
   <!-- Cookie Consent -->
   <script type="text/javascript" src="//www.freeprivacypolicy.com/public/cookie-consent/4.0.0/cookie-consent.js" charset="UTF-8"></script>
@@ -365,7 +178,7 @@
       cookieconsent.run({
         "notice_banner_type":"simple",
         "consent_type":"express",
-        "palette":"dark",
+        "palette":"light",
         "language":"en",
         "page_load_consent_levels":["strictly-necessary"],
         "notice_banner_reject_button_hide":false,

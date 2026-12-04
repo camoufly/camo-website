@@ -1,0 +1,169 @@
+/* camoufly — minimal site styles (shared by every page) */
+
+@font-face {
+  font-family: 'Mona Sans';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
+  src: url(/assets/fonts/mona-sans-latin-wdth-italic.woff2) format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Mona Sans';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
+  src: url(/assets/fonts/mona-sans-latin-ext-wdth-italic.woff2) format('woff2-variations');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Mona Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
+  src: url(/assets/fonts/mona-sans-latin-wdth-normal.woff2) format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Mona Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
+  src: url(/assets/fonts/mona-sans-latin-ext-wdth-normal.woff2) format('woff2-variations');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Sometype Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(/assets/fonts/sometype-mono-latin-400-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Sometype Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(/assets/fonts/sometype-mono-latin-ext-400-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  --ink: #000;
+  --paper: #fff;
+  --soft: rgba(0, 0, 0, 0.5);
+  --faint: rgba(0, 0, 0, 0.32);
+  --hair: #efefef;
+  --mono: 'Sometype Mono', ui-monospace, monospace;
+  --ease-io: cubic-bezier(.76, 0, .24, 1);
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --ease-in: cubic-bezier(.7, 0, .84, 0);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scrollbar-gutter: stable; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Mona Sans', system-ui, sans-serif;
+  font-weight: 300;
+  font-style: italic;
+  font-stretch: 125%;
+  font-size: 15px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+a { color: inherit; text-decoration: none; }
+button {
+  background: none; border: 0; padding: 0; margin: 0;
+  font: inherit; letter-spacing: inherit; word-spacing: inherit; text-transform: inherit;
+  color: inherit; cursor: pointer; text-align: inherit;
+}
+img { display: block; max-width: 100%; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+.mono { font-family: var(--mono); font-weight: 400; font-style: normal; letter-spacing: 0.03em; }
+.soft { transition: opacity .3s ease; }
+@media (hover: hover) { .soft:hover { opacity: .45; } }
+:focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
+
+/* letter roll (hover) */
+.roll { display: inline-flex; }
+.roll-l { display: inline-block; overflow: hidden; height: 1.2em; vertical-align: top; }
+.roll-in { display: flex; flex-direction: column; transition: transform .7s var(--ease-io); }
+.roll-in > span { height: 1.2em; line-height: 1.2em; }
+.roll-in > span + span { font-weight: 500; }
+@media (hover: hover) {
+  .rolls:hover .roll-in, .rolls:focus-visible .roll-in { transform: translateY(-1.2em); }
+}
+
+/* top bar */
+.bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  padding: 24px 28px;
+  font-size: 13px;
+}
+.bar > :first-child { justify-self: start; min-height: 44px; display: inline-flex; align-items: center; }
+.bar > :nth-child(2) { justify-self: center; font-size: 15px; }
+.bar > :last-child { justify-self: end; min-height: 44px; display: inline-flex; align-items: center; }
+
+/* footer */
+.foot {
+  padding: 28px 24px;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px;
+  font-family: var(--mono); font-weight: 400; font-style: normal;
+  font-size: 10px; letter-spacing: 0.06em; text-transform: lowercase;
+  color: var(--faint);
+}
+.foot a { transition: color .4s ease; }
+@media (hover: hover) { .foot a:hover { color: rgba(0, 0, 0, .75); } }
+
+/* document pages (privacy, cookies, tdm, clips, subscribe) */
+.page { min-height: 100vh; display: flex; flex-direction: column; }
+.doc {
+  flex: 1;
+  width: 100%; max-width: 640px; margin: 0 auto;
+  padding: 24px 28px 64px;
+  font-size: 13px; line-height: 1.65; letter-spacing: 0;
+}
+.doc h1 { font-weight: 300; font-size: 15px; line-height: 1.3; margin: 0 0 6px; letter-spacing: -0.01em; }
+.doc h2 { font-weight: 500; font-size: 13px; margin: 40px 0 8px; }
+.doc h3 { font-weight: 500; font-size: 13px; margin: 28px 0 6px; }
+.doc p, .doc ul, .doc ol { margin: 0 0 12px; }
+.doc ul, .doc ol { padding-left: 18px; }
+.doc li { margin-bottom: 6px; }
+.doc a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: rgba(0, 0, 0, .25); }
+.doc strong { font-weight: 500; }
+.doc .updated, .doc .lede { font-family: var(--mono); font-style: normal; font-size: 11px; color: var(--soft); margin-bottom: 32px; }
+.doc .hr, .doc hr { border: 0; height: 1px; background: var(--hair); margin: 40px 0; }
+.doc table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.doc th, .doc td { text-align: left; vertical-align: top; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--hair); }
+.doc th { font-weight: 500; }
+.doc .table-scroll { overflow-x: auto; margin: 0 0 16px; }
+.doc .table-scroll table { min-width: 520px; }
+.doc code, .doc .mono { font-family: var(--mono); font-style: normal; font-size: 11px; }
+.doc .cat-label { font-weight: 500; }
+.doc .legal, .doc .footer-links { font-family: var(--mono); font-style: normal; font-size: 10px; color: var(--faint); }
+
+/* list rows (clips) */
+.doc .rows, .rows { list-style: none; margin: 0; padding: 0; }
+.doc .rows li, .rows li { margin: 0; border-bottom: 1px solid var(--hair); }
+.rows a { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 16px 0; text-decoration: none; }
+.rows .mono { font-size: 11px; }
+.more { margin-top: 16px; font-family: var(--mono); font-style: normal; font-size: 11px; min-height: 44px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

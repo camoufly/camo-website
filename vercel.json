@@ -100,5 +100,10 @@
       "source": "/carradio",
       "destination": "/carradio.html"
     }
-  ]
+  ],
+  "functions": {
+    "api/tour.js": {
+      "includeFiles": "data/**"
+    }
+  }
 }

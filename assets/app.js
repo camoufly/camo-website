@@ -212,8 +212,11 @@
 
   function loadTour() {
     if (!tourReq) {
-      tourReq = fetch('/data/tour.json', { cache: 'no-cache' })
-        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      var get = function (u) {
+        return fetch(u, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+      };
+      tourReq = get('/api/tour')
+        .catch(function () { return get('/data/tour.json'); })
         .then(function (d) { tourData = Array.isArray(d) ? d : (d.dates || []); return tourData; })
         .catch(function () { tourData = []; return tourData; });
     }

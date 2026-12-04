@@ -83,6 +83,12 @@
     #tour { max-width: 720px; padding: 48px 28px 80px; }
     #shop { max-width: 1120px; padding: 32px 28px 80px; }
 
+    /* send music */
+    #send { max-width: 720px; padding: 8px 28px 40px; }
+    .sendbox { height: calc(100vh - 92px - 120px); min-height: 560px; }
+    .sendbox iframe { width: 100%; height: 100%; border: 0; display: block; background: transparent; }
+    .sendalt { margin: 16px 0 0; text-align: center; font-family: var(--mono); font-style: normal; font-size: 10px; color: var(--faint); }
+
     /* tour */
     .dates { list-style: none; margin: 0; padding: 0; }
     .dates li { transition: opacity .4s ease; }
@@ -178,7 +184,7 @@
     <nav class="nav dim" aria-label="main">
       <a href="/tour" data-view="tour" class="rolls"><span data-roll>tour</span><span class="dot"></span></a>
       <a href="/shop" data-view="shop" class="rolls"><span data-roll>shop</span><span class="dot"></span></a>
-      <a href="https://tstack.app/camoufly" target="_blank" rel="noopener noreferrer" class="rolls"><span data-roll>send music</span><span class="dot"></span></a>
+      <a href="/send-music" data-view="send" class="rolls"><span data-roll>send music</span><span class="dot"></span></a>
       <a href="mailto:keiran@ctrlfrk.co.uk" class="rolls"><span data-roll>contact</span><span class="dot"></span></a>
     </nav>
   </section>
@@ -190,6 +196,13 @@
   <section class="view" id="shop" hidden aria-label="shop">
     <div class="grid" id="grid"></div>
     <p class="shopnote"><span id="policies"><a href="/shop/policies/refund-policy" class="soft">refund policy</a> · <a href="/shop/policies/shipping-policy" class="soft">shipping policy</a> · <a href="/shop/policies/terms-of-service" class="soft">terms of service</a> · <a href="/shop/policies/privacy-policy" class="soft">shop privacy</a></span></p>
+  </section>
+
+  <section class="view" id="send" hidden aria-label="send music">
+    <div class="sendbox" id="sendbox">
+      <iframe id="sendframe" title="Send camoufly / kawaii bounce tracks" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </div>
+    <p class="sendalt"><a href="https://tstack.app/camoufly" target="_blank" rel="noopener noreferrer" class="soft">open in trackstack ↗</a></p>
   </section>
 
   <aside class="drawer" id="drawer" hidden aria-label="cart">

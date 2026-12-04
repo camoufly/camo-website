@@ -12,7 +12,9 @@
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var body = document.body;
-  var views = { home: $('#home'), tour: $('#tour'), shop: $('#shop') };
+  var views = { home: $('#home'), tour: $('#tour'), shop: $('#shop'), send: $('#send') };
+  var NAMES = { tour: 'tour', shop: 'shop', send: 'send music' };
+  var PATHS = { home: '/', tour: '/tour', shop: '/shop', send: '/send-music' };
   var label = $('#label');
   var back = $('#back');
   var cartbtn = $('#cartbtn');
@@ -57,6 +59,7 @@
     p = (p || '/').replace(/\/+$/, '');
     if (p === '/tour') return 'tour';
     if (p === '/shop') return 'shop';
+    if (p === '/send-music') return 'send';
     return 'home';
   }
 
@@ -64,12 +67,13 @@
     views.home.hidden = v !== 'home';
     views.tour.hidden = v !== 'tour';
     views.shop.hidden = v !== 'shop';
+    views.send.hidden = v !== 'send';
     body.classList.toggle('is-home', v === 'home');
-    label.innerHTML = v === 'home' ? '' : rollHTML(v);
+    label.innerHTML = v === 'home' ? '' : rollHTML(NAMES[v]);
     cartbtn.hidden = v !== 'shop';
     if (v !== 'shop') closeCart();
     current = v;
-    document.title = v === 'home' ? 'camoufly' : 'camoufly — ' + v;
+    document.title = v === 'home' ? 'camoufly' : 'camoufly — ' + NAMES[v];
   }
 
   function track() {
@@ -83,6 +87,7 @@
   function render(v, animate) {
     if (v === 'tour') renderTour(animate);
     if (v === 'shop') renderShop(animate);
+    if (v === 'send') renderSend(animate);
   }
 
   /* a fixed copy of a word, flown between two places */
@@ -118,7 +123,7 @@
   /* home -> tour / shop */
   function go(v, push) {
     if (busy || v === current) return;
-    if (push) history.pushState({ v: v }, '', '/' + v);
+    if (push) history.pushState({ v: v }, '', PATHS[v]);
     if (reduce || current !== 'home') {
       setView(v); window.scrollTo(0, 0); render(v, false); track();
       return;
@@ -126,9 +131,9 @@
     busy = true;
     var link = $('#home a[data-view="' + v + '"]');
     var src = $('.roll', link);
-    label.innerHTML = rollHTML(v);
+    label.innerHTML = rollHTML(NAMES[v]);
     var dst = $('.roll', label).getBoundingClientRect();
-    var f = flyer(src, v);
+    var f = flyer(src, NAMES[v]);
     link.classList.add('hide');
 
     var others = [h1].concat($$('#home .nav a').filter(function (a) { return a !== link; }));
@@ -162,7 +167,7 @@
     views.home.hidden = false;
     var link = $('#home a[data-view="' + from + '"]');
     var dst = $('.roll', link).getBoundingClientRect();
-    var f = flyer(srcRoll, from);
+    var f = flyer(srcRoll, NAMES[from]);
     label.classList.add('hide');
 
     anim(views[from], 'leave', 0);
@@ -204,6 +209,15 @@
     else if (current === 'home') go(v, false);
     else { setView(v); render(v, false); }
   });
+
+  /* ---------- send music (trackstack) ---------- */
+  var SEND_SRC = 'https://tstack.link/camoufly/embed/send?isDarkMode=false';
+  function renderSend(animate) {
+    var frame = $('#sendframe');
+    if (!frame.getAttribute('src')) frame.setAttribute('src', SEND_SRC);
+    var box = $('#sendbox');
+    if (animate && !reduce) anim(box, 'row-in', 80);
+  }
 
   /* ---------- tour ---------- */
   var tourData = null;
@@ -486,7 +500,7 @@
   /* ---------- start ---------- */
   renderCart();
   var first = viewFromPath(location.pathname);
-  history.replaceState({ v: first }, '', first === 'home' ? '/' + location.search : '/' + first + location.search);
+  history.replaceState({ v: first }, '', PATHS[first] + location.search);
   setView(first);
   render(first, false);
   if (first === 'home') {
